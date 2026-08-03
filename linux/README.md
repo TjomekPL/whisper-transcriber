@@ -1,58 +1,62 @@
-# Transkrypcja Whisper v0.2 - Linux (Debian/KDE)
+# Whisper Transcriber - Linux
 
-Cały program to jeden plik: `transkrypcja_whisper.py`.
+Tested on Debian with KDE Plasma. The whole app is a single file:
+`whisper_transcriber.py`.
 
-## Instalacja (jeden krok)
-
-```bash
-bash zainstaluj.sh
-```
-
-To wystarczy. Skrypt:
-- tworzy lokalne środowisko wirtualne (`venv`) i instaluje w nim PyQt6 + faster-whisper,
-- dodaje ikonę "Transkrypcja Whisper" do menu aplikacji KDE,
-- jeśli wykryje starszą/inną wersję już zainstalowaną (inny numer wersji
-  zapisany przy poprzedniej instalacji) - najpierw usuwa stare środowisko
-  i stary skrót, i instaluje na czysto.
-
-Możesz uruchamiać `bash zainstaluj.sh` wielokrotnie (np. po podmianie
-`transkrypcja_whisper.py` na nowszą wersję) - jeśli plik `VERSION` się
-nie zmienił, skrypt nie robi nic zbędnego (nie reinstaluje bibliotek
-od nowa za każdym razem).
-
-## Ikona na pulpicie
-
-Skrót w menu aplikacji instaluje się automatycznie. Żeby mieć ikonę
-też na pulpicie:
+## Install (one step)
 
 ```bash
-cp ~/.local/share/applications/transkrypcja-whisper.desktop ~/Pulpit/
+bash install.sh
 ```
 
-(albo `~/Desktop/`, zależnie od języka systemu). Może być potrzebne
-kliknięcie prawym na ikonę -> "Zezwól na uruchamianie" (Dolphin czasem
-oznacza nowe pliki .desktop jako niezaufane przy pierwszym użyciu).
+That's it. The script:
+- creates a local virtual environment (`venv`) and installs PyQt6 + faster-whisper,
+- adds a "Whisper Transcriber" icon to the KDE application menu,
+- if it detects an older/different version already installed, removes
+  the old environment and shortcut first and installs cleanly.
 
-## Uruchamianie ręczne (bez ikony)
+You can run `bash install.sh` again any time (e.g. after replacing
+`whisper_transcriber.py` with a newer version) - it checks whether
+`requirements.txt` changed and whether the packages actually still
+import correctly, so it skips reinstalling anything unnecessary.
+
+## Desktop icon
+
+The application menu entry is created automatically. To also get an
+icon on your desktop:
 
 ```bash
-venv/bin/python3 transkrypcja_whisper.py
+cp ~/.local/share/applications/whisper-transcriber.desktop ~/Desktop/
 ```
 
-## Co robi program
+(or `~/Pulpit/` on Polish-localized systems). You may need to right-click
+the new icon and choose "Allow launching" - some file managers mark
+new `.desktop` files as untrusted the first time.
 
-- okno PyQt6,
-- przeciągnij i upuść plików (audio/wideo, można wiele naraz) + kolejka,
-- wybór modelu Whisper (tiny/base/small/medium/large-v3),
-- Start / Anuluj (całej kolejki),
-- pasek postępu, procent, ETA, prędkość, licznik "plik X z Y",
-- log transkrypcji na żywo,
-- zapis wyniku do TXT i SRT (domyślnie na Pulpicie, można zmienić),
-- blokada usypiania/hibernacji komputera na czas pracy (`systemd-inhibit`).
+## Run manually (without the icon)
 
-## Uwagi
+```bash
+venv/bin/python3 whisper_transcriber.py
+```
 
-- Pierwsze uruchomienie z danym modelem pobierze go automatycznie
-  (internet wymagany).
-- Model `large-v3` jest wolny na CPU - na start polecam `base` lub `small`.
-- GPU (CUDA) - w kolejnych wersjach.
+## Features
+
+- multi-file queue - drag and drop several files at once,
+- English and Polish interface (switch anytime, top of the window),
+- model selection (tiny/base/small/medium/large-v3),
+- device selection: Auto / CPU / GPU (CUDA),
+- real progress, size and speed while the model downloads,
+- progress bar, percent, ETA and speed while transcribing,
+- pause/resume during transcription,
+- output saved as TXT and SRT (default folder: Desktop),
+- prevents sleep/hibernation while running (`systemd-inhibit`),
+- link to the project's GitHub page in the app.
+
+## Notes
+
+- The first run with a given model downloads it automatically
+  (needs internet); after that it's cached and reused.
+- The `large-v3` model is slow on CPU - `base` or `small` are a good
+  starting point.
+- GPU support tries CUDA automatically in "Auto" mode; if you don't
+  have an NVIDIA GPU/CUDA set up, it silently falls back to CPU.

@@ -1,2 +1,4 @@
 PyQt6
 faster-whisper
+huggingface_hub
+requests

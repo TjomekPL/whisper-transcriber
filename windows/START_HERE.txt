@@ -1,0 +1,17 @@
+HOW TO INSTALL
+==============
+
+1. Double-click "install.bat" and wait.
+   (If Python is not installed yet, it will open the download page for
+   you automatically - install Python, then double-click install.bat
+   again.)
+
+2. When it says "Installation complete!", look for a new
+   "Whisper Transcriber" icon on your desktop. Use that to open the
+   app from now on.
+
+That's it - just those two steps.
+
+If Windows shows a blue "Windows protected your PC" warning when you
+run install.bat: click "More info", then "Run anyway". This is a
+normal warning for scripts that aren't digitally signed, not a virus.

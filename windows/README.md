@@ -1,60 +1,71 @@
-# Transkrypcja Whisper v0.2 - Windows
+# Whisper Transcriber - Windows
 
-Cały program to jeden plik: `transkrypcja_whisper.py`.
+The whole app is a single file: `whisper_transcriber.py`.
 
-## 0. Wymagania
+**New here? Just open `START_HERE.txt` for the two-step version.**
 
-Zainstaluj Pythona z https://www.python.org/downloads/ (wersja 3.10+).
-WAŻNE: podczas instalacji zaznacz na dole okna checkbox
-"Add python.exe to PATH".
+## 0. Requirements
 
-## 1. Rozpakuj
+Install Python from https://www.python.org/downloads/ (version 3.10+).
+IMPORTANT: during installation, check the box "Add python.exe to PATH".
 
-Rozpakuj ten folder w stałe miejsce, np. `C:\Programy\TranskrypcjaWhisper`
-(nie w Pobranych/Downloads).
+(`install.bat` will open this page for you automatically if it can't
+find Python.)
 
-## 2. Instalacja (jeden krok)
+## 1. Unzip
 
-Kliknij dwukrotnie: **zainstaluj.bat**
+Unzip this folder somewhere permanent, e.g. `C:\Programs\WhisperTranscriber`
+(not in Downloads).
 
-To wystarczy. Skrypt:
-- tworzy lokalne środowisko wirtualne (`venv`) i instaluje w nim PyQt6 + faster-whisper,
-- tworzy skrót "Transkrypcja Whisper" na pulpicie (uruchamiany bez okna
-  konsoli, przez `pythonw.exe`),
-- jeśli wykryje starszą/inną wersję już zainstalowaną - najpierw usuwa
-  stare środowisko i instaluje na czysto.
+## 2. Install (one step)
 
-Możesz uruchamiać `zainstaluj.bat` wielokrotnie (np. po podmianie
-`transkrypcja_whisper.py` na nowszą wersję) - jeśli plik `VERSION` się
-nie zmienił, skrypt nie reinstaluje bibliotek od nowa.
+Double-click **install.bat**.
 
-Jeśli Windows pokaże "Windows chronił Twój komputer" (SmartScreen) przy
-skrypcie .bat/.ps1 - kliknij "Więcej informacji" -> "Uruchom mimo to".
-To zwykłe ostrzeżenie dla niepodpisanych skryptów, nie wirus.
+That's it. The script:
+- creates a local virtual environment (`venv`) and installs PyQt6 + faster-whisper,
+- creates a "Whisper Transcriber" shortcut on your desktop (runs without
+  a console window, via `pythonw.exe`),
+- if it detects an older/different version already installed, removes
+  the old environment first and installs cleanly.
 
-## 3. Uruchamianie
+You can run `install.bat` again any time (e.g. after replacing
+`whisper_transcriber.py` with a newer version) - it checks whether
+`requirements.txt` changed and whether the packages actually still
+import correctly, so it skips reinstalling anything unnecessary.
 
-- Ikona na pulpicie "Transkrypcja Whisper", albo
-- dwuklik na **uruchom.bat**
+If Windows shows "Windows protected your PC" (SmartScreen) when you run
+a `.bat`/`.ps1` script - click "More info" -> "Run anyway". This is a
+normal warning for unsigned scripts, not a virus.
 
-(`utworz_skrot.bat` też został, gdybyś chciał odtworzyć sam skrót bez
-przechodzenia przez cały instalator ponownie.)
+## 3. Run
 
-## Co robi program
+- Desktop icon "Whisper Transcriber", or
+- double-click **run.bat**
 
-- okno, przeciągnij i upuść plików (można wiele naraz) + kolejka,
-- wybór modelu Whisper (tiny/base/small/medium/large-v3),
-- Start / Anuluj (całej kolejki),
-- pasek postępu, procent, ETA, prędkość, licznik "plik X z Y",
-- log transkrypcji na żywo,
-- zapis wyniku do TXT i SRT (domyślnie na Pulpicie, można zmienić),
-- blokada usypiania/hibernacji komputera na czas pracy
-  (`SetThreadExecutionState`, wbudowane w Windows).
+(`create_shortcut.ps1` can be re-run on its own if you ever need to
+recreate just the shortcut, without the full installer.)
 
-## Uwagi
+## Features
 
-- Pierwsze uruchomienie z danym modelem pobierze go z internetu.
-- Model `large-v3` będzie wolny bez karty GPU (CUDA) - na start polecam
-  `base` lub `small`.
-- Jeśli antywirus/Windows Defender zablokuje pythonw.exe przy pierwszym
-  starcie - dodaj wyjątek dla folderu programu.
+- multi-file queue - drag and drop several files at once,
+- English and Polish interface (switch anytime, top of the window),
+- model selection (tiny/base/small/medium/large-v3),
+- device selection: Auto / CPU / GPU (CUDA),
+- real progress, size and speed while the model downloads,
+- progress bar, percent, ETA and speed while transcribing,
+- pause/resume during transcription,
+- output saved as TXT and SRT (default folder: Desktop),
+- prevents sleep/hibernation while running (`SetThreadExecutionState`,
+  built into Windows, nothing extra to install),
+- link to the project's GitHub page in the app.
+
+## Notes
+
+- The first run with a given model downloads it from the internet;
+  after that it's cached and reused.
+- The `large-v3` model will be slow without an NVIDIA GPU - `base` or
+  `small` are a good starting point.
+- GPU support tries CUDA automatically in "Auto" mode; if you don't
+  have an NVIDIA GPU/CUDA set up, it silently falls back to CPU.
+- If antivirus/Windows Defender flags `pythonw.exe` on first run, add
+  an exception for the program folder.
